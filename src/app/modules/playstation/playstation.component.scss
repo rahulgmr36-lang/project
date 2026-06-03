@@ -1,0 +1,1111 @@
+// ================= CUSTOM VARIABLES & MIXINS =================
+$neon-cyan: #00f0ff;
+$neon-blue: #003791;
+$neon-magenta: #ff00bb;
+$neon-glow-cyan: 0 0 20px rgba(0, 240, 255, 0.45);
+$neon-glow-magenta: 0 0 20px rgba(255, 0, 187, 0.45);
+$glass-bg: rgba(15, 22, 42, 0.55);
+$glass-border: rgba(255, 255, 255, 0.08);
+$glass-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.6);
+
+@mixin glassmorphism {
+  background: $glass-bg;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid $glass-border;
+  box-shadow: $glass-shadow;
+}
+
+@mixin hover-glow($color, $intensity: 0.7) {
+  box-shadow: 0 0 15px rgba($color, 0.3);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba($color, $intensity);
+  }
+}
+
+// ================= BASE PS ENVIRONMENT WRAPPER =================
+.ps-universe-root {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #0f1c3f 0%, #030712 100%);
+  font-family: 'Outfit', 'Inter', sans-serif;
+  overflow-x: hidden;
+  position: relative;
+  scroll-behavior: smooth;
+
+  // Custom Typography & Classes
+  .text-neon-cyan { color: $neon-cyan !important; }
+  .text-magenta { color: $neon-magenta !important; }
+  .bg-neon-cyan { background-color: $neon-cyan !important; }
+  
+  .font-xs { font-size: 0.75rem; }
+  .font-sm { font-size: 0.875rem; }
+  .font-xxs { font-size: 0.65rem; }
+  
+  .tracking-wide { letter-spacing: 0.1em; }
+  .tracking-widest { letter-spacing: 0.2em; }
+  .leading-relaxed { line-height: 1.6; }
+  
+  .border-slate-700 { border-color: rgba(51, 65, 85, 0.4) !important; }
+  .bg-slate-700 { background-color: rgba(30, 41, 59, 0.6) !important; }
+  .bg-slate-800 { background-color: rgba(15, 23, 42, 0.8) !important; }
+  
+  .text-slate-300 { color: #cbd5e1 !important; }
+  .text-slate-400 { color: #94a3b8 !important; }
+
+  // Custom rounded utilities
+  .rounded-md { border-radius: 12px; }
+  .rounded-lg { border-radius: 20px; }
+
+  .glass {
+    @include glassmorphism();
+  }
+
+  // --- GLOW EFFECTS SPHERES ---
+  .glow-sphere {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+    top: 20%;
+    right: 10%;
+    z-index: 1;
+    pointer-events: none;
+    filter: blur(40px);
+  }
+  .glow-sphere-magenta {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 0, 187, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+    bottom: 30%;
+    left: -10%;
+    z-index: 1;
+    pointer-events: none;
+    filter: blur(50px);
+  }
+  .glow-sphere-cyan-bottom {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+    bottom: 10%;
+    right: -5%;
+    z-index: 1;
+    pointer-events: none;
+    filter: blur(45px);
+  }
+
+  // ================= SCROLLBARS SCATTERED =================
+  *::-webkit-scrollbar {
+    width: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.3);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: rgba(0, 240, 255, 0.3);
+    border-radius: 10px;
+    &:hover {
+      background: rgba(0, 240, 255, 0.6);
+    }
+  }
+}
+
+// ================= GLASS HEADER NAVBAR =================
+.ps-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+
+  .logo-icon {
+    font-size: 2.2rem;
+    color: #ffffff;
+    transition: transform 0.4s ease;
+  }
+  
+  .ps-logo-brand {
+    text-decoration: none;
+    &:hover .logo-icon {
+      transform: rotate(360deg) scale(1.1);
+      color: $neon-cyan;
+    }
+  }
+
+  .logo-text {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.15em;
+  }
+
+  .nav-link-item {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+    }
+  }
+
+  .glass-btn {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    color: #ffffff;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba(0, 240, 255, 0.1);
+      border-color: $neon-cyan;
+      color: $neon-cyan;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+    }
+  }
+
+  .cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    font-size: 0.7rem;
+    padding: 4px 6px;
+    font-weight: 800;
+  }
+}
+
+// ================= HERO CONSOLE SECTION =================
+.hero-console-section {
+  position: relative;
+  z-index: 5;
+
+  .label-badge {
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .hero-description {
+    font-size: 1.05rem;
+  }
+
+  .console-picker {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+  }
+
+  .console-tab-btn {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    background: transparent;
+    border: none;
+    transition: all 0.3s ease;
+    opacity: 0.6;
+
+    &.active {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff !important;
+      opacity: 1;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .spec-item {
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: rgba(0, 240, 255, 0.2);
+      transform: translateY(-2px);
+    }
+    strong {
+      font-size: 0.95rem;
+    }
+  }
+
+  // --- FLOATING IMAGE RENDERS ---
+  .console-visual-card {
+    display: inline-block;
+    padding: 3rem;
+    border-radius: 30px;
+    position: relative;
+    z-index: 2;
+    transition: all 0.8s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 30px;
+      z-index: -1;
+      opacity: 0.15;
+      filter: blur(40px);
+      transition: background 0.8s;
+    }
+
+    &.gradient-standard::after {
+      background: radial-gradient(circle, #ffffff 0%, rgba(0, 0, 0, 0) 70%);
+    }
+    &.gradient-digital::after {
+      background: radial-gradient(circle, $neon-blue 0%, rgba(0, 0, 0, 0) 70%);
+    }
+    &.gradient-pro::after {
+      background: radial-gradient(circle, $neon-cyan 0%, rgba(0, 0, 0, 0) 70%);
+    }
+  }
+
+  .floating-console-img {
+    max-height: 480px;
+    object-fit: contain;
+    animation: float-console 6s ease-in-out infinite;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.5));
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    &.scale-up-pro {
+      transform: scale(1.08);
+      filter: drop-shadow(0 20px 40px rgba(0, 240, 255, 0.3));
+    }
+    &.scale-down-digital {
+      transform: scale(0.95);
+    }
+  }
+
+  // Floating Badges Layout
+  .floating-badge {
+    position: absolute;
+    padding: 8px 16px;
+    border-radius: 50rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 3;
+    animation: float-badge 4s ease-in-out infinite;
+
+    .neon-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      box-shadow: 0 0 8px #ffffff;
+    }
+    .neon-dot-cyan {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: $neon-cyan;
+      box-shadow: 0 0 8px $neon-cyan;
+    }
+
+    &.badge-top-left {
+      top: 15%;
+      left: -5%;
+      animation-delay: 0.5s;
+    }
+    &.badge-bottom-right {
+      bottom: 15%;
+      right: -5%;
+      animation-delay: 1.5s;
+    }
+  }
+}
+
+// ================= DUALSENSE LAB CUSTOMIZER =================
+.dualsense-lab-section {
+  z-index: 5;
+  background: linear-gradient(180deg, rgba(3, 7, 18, 0) 0%, rgba(15, 23, 42, 0.4) 50%, rgba(3, 7, 18, 0) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+
+  .controller-stage {
+    border-color: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255, 0, 187, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+      top: -10%;
+      left: -10%;
+      pointer-events: none;
+    }
+  }
+
+  .svg-dualsense {
+    max-width: 480px;
+    filter: drop-shadow(0 25px 40px rgba(0, 0, 0, 0.6));
+  }
+
+  .hotspot-pulse-anim {
+    animation: pulse-ring 2s infinite ease-out;
+    transform-origin: center;
+  }
+
+  .controller-hotspot {
+    transition: transform 0.3s ease;
+    &:hover {
+      transform: scale(1.3);
+    }
+  }
+
+  .hotspot-card {
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      border-color: rgba(255, 0, 187, 0.3);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    &.active-hotspot-card {
+      border-color: rgba(255, 0, 187, 0.7);
+      background: rgba(255, 0, 187, 0.08);
+      box-shadow: 0 0 15px rgba(255, 0, 187, 0.25);
+      transform: translateX(5px);
+    }
+  }
+
+  .swatches-container {
+    .swatch-btn {
+      width: 42px;
+      height: 42px;
+      border: 3px solid #030712;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15);
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      
+      .active-dot {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        bottom: -12px;
+        left: 50%;
+        transform: translateX(-50%) scale(0);
+        transition: transform 0.3s ease;
+      }
+
+      &.active {
+        transform: scale(1.15);
+        box-shadow: 0 0 0 2px #ffffff;
+        
+        .active-dot {
+          transform: translateX(-50%) scale(1);
+        }
+      }
+
+      &:hover:not(.active) {
+        transform: translateY(-2px);
+      }
+    }
+  }
+}
+
+// ================= GAMES STORE & GRID =================
+.games-store-section {
+  z-index: 5;
+
+  .glass-input {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+
+    &:focus {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: $neon-cyan;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+    }
+  }
+
+  .search-icon {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .filter-btn {
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.03);
+    white-space: nowrap;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &.active {
+      background: $neon-cyan;
+      color: #030712 !important;
+      border-color: $neon-cyan;
+      font-weight: 700;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+    }
+
+    &:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+  }
+
+  // --- INDIVIDUAL GAME BOX CARDS ---
+  .game-box-card {
+    border-color: rgba(255, 255, 255, 0.05);
+    border-radius: 18px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0, 240, 255, 0.3);
+      box-shadow: 0 15px 40px -10px rgba(0, 240, 255, 0.15);
+
+      .game-poster-box img, .game-poster-box .game-symbol-mesh {
+        transform: scale(1.08);
+      }
+
+      .poster-hover-actions {
+        opacity: 1;
+      }
+    }
+
+    .game-poster-box {
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+      
+      .grid-overlay {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                          linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+        background-size: 20px 20px;
+        z-index: 1;
+      }
+
+      .game-symbol-mesh {
+        position: absolute;
+        inset: 0;
+        transition: transform 0.6s ease;
+        
+        i {
+          font-size: 5rem !important;
+          opacity: 0.15;
+        }
+      }
+
+      .poster-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        z-index: 3;
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #ffffff;
+        padding: 5px 12px;
+        border-radius: 50rem;
+        background: rgba(15, 23, 42, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .poster-hover-actions {
+        position: absolute;
+        inset: 0;
+        background: rgba(3, 7, 18, 0.5);
+        backdrop-filter: blur(4px);
+        opacity: 0;
+        z-index: 3;
+        transition: opacity 0.3s ease;
+      }
+
+      .game-platform-ribbon {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(5px);
+        z-index: 2;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        font-weight: 700;
+      }
+    }
+
+    .game-title {
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+      transition: color 0.3s;
+      
+      &:hover {
+        color: $neon-cyan;
+      }
+    }
+
+    .game-summary {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .glass-btn {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      color: #ffffff;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: $neon-cyan;
+        border-color: rgba(255, 255, 255, 0.25);
+      }
+    }
+  }
+}
+
+// ================= PLAYSTATION VR2 EXPERIENCE SECTION =================
+.vr2-section {
+  z-index: 5;
+  background: radial-gradient(ellipse at bottom, rgba(15, 28, 63, 0.3) 0%, rgba(3, 7, 18, 0) 80%);
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+
+  .vr-visual-card {
+    border-color: rgba(255, 255, 255, 0.04);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    display: inline-block;
+    padding: 3rem;
+    background: rgba(255,255,255, 0.01);
+    position: relative;
+    overflow: visible;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, rgba(0,0,0,0) 75%);
+      filter: blur(35px);
+    }
+  }
+
+  .floating-vr-img {
+    max-height: 380px;
+    object-fit: contain;
+    animation: float-vr 5.5s ease-in-out infinite;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.5));
+  }
+
+  .vr-spec-card {
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: rgba(0, 240, 255, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      transform: translateY(-2px);
+    }
+  }
+
+  .floating-badge {
+    position: absolute;
+    padding: 8px 16px;
+    border-radius: 50rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 3;
+    animation: float-badge 3.5s ease-in-out infinite;
+
+    .neon-dot-cyan {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: $neon-cyan;
+      box-shadow: 0 0 8px $neon-cyan;
+    }
+
+    &.badge-top-right {
+      top: 15%;
+      right: -10%;
+    }
+  }
+}
+
+// ================= PLAYSTATION PLUS INTEGRACTIVE SECTION =================
+.ps-plus-section {
+  z-index: 5;
+  background-attachment: scroll;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+  .dark-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(3, 7, 18, 0.95) 0%, rgba(3, 7, 18, 0.8) 50%, rgba(3, 7, 18, 0.95) 100%);
+    z-index: 1;
+  }
+
+  .max-w-xl { max-width: 600px; }
+  .mx-auto { margin-left: auto; margin-right: auto; }
+
+  .billing-switcher {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    z-index: 2;
+  }
+
+  .switch-tab-btn {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    background: transparent;
+    border: none;
+    transition: all 0.3s ease;
+    opacity: 0.6;
+
+    &.active {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: $neon-cyan !important;
+      opacity: 1;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  // --- MEMBERSHIP TIER CARDS ---
+  .ps-plus-card {
+    z-index: 2;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 255, 255, 0.2) !important;
+    }
+
+    &.featured-tier-card {
+      border-color: rgba(0, 240, 255, 0.35) !important;
+      background: rgba(15, 22, 42, 0.7);
+      box-shadow: 0 15px 40px rgba(0, 240, 255, 0.12);
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, $neon-cyan, $neon-blue);
+      }
+    }
+  }
+}
+
+// ================= SHOPPING CART SLIDE DRAWER =================
+.cart-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 440px;
+  z-index: 1001;
+  border-radius: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &.open {
+    transform: translateX(0);
+  }
+
+  .btn-close-drawer {
+    background: transparent;
+    border: none;
+    &:hover {
+      color: $neon-cyan !important;
+      transform: scale(1.15);
+    }
+  }
+
+  .cart-item-card {
+    border-color: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.02);
+    
+    .cart-item-icon-box {
+      width: 46px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .btn-qty {
+    background: transparent;
+    border: none;
+    font-size: 0.95rem;
+    line-height: 1;
+    padding: 0 4px;
+    &:hover {
+      color: $neon-cyan !important;
+    }
+  }
+
+  .font-xxs {
+    font-size: 0.65rem;
+  }
+}
+
+// ================= IMMERSIVE GAME DETAILS DIALOG / MODAL =================
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 1002;
+}
+
+.game-details-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  z-index: 1003;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  outline: none;
+
+  .modal-header-hero {
+    min-height: 220px;
+    position: relative;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 15px 15px;
+      z-index: 1;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(3, 7, 18, 0.2) 0%, rgba(3, 7, 18, 0.8) 100%);
+      z-index: 2;
+    }
+  }
+
+  .game-meta-sidebar {
+    border-color: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .top-4 { top: 20px; }
+  .right-4 { right: 20px; }
+  .z-index-2 { z-index: 2; }
+}
+
+// ================= FOOTER =================
+.ps-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 0;
+  border-bottom: none;
+  border-left: none;
+  border-right: none;
+  
+  .max-w-md { max-width: 500px; }
+  .social-links a {
+    text-decoration: none;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      color: $neon-cyan !important;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// ================= GLOWING BUTTONS & CTAs =================
+.btn-glow-cyan {
+  background: linear-gradient(135deg, $neon-cyan 0%, #0072ff 100%);
+  color: #030712 !important;
+  border: none;
+  @include hover-glow($neon-cyan, 0.65);
+}
+
+.btn-glow-magenta {
+  background: linear-gradient(135deg, $neon-magenta 0%, #a200ff 100%);
+  color: #ffffff !important;
+  border: none;
+  @include hover-glow($neon-magenta, 0.65);
+}
+
+.btn-glow-white {
+  background: #ffffff;
+  color: #030712 !important;
+  border: none;
+  @include hover-glow(#ffffff, 0.5);
+}
+
+.btn-outline-white {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.02);
+  color: #ffffff;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #ffffff;
+    color: #030712 !important;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+  }
+}
+
+.btn-circle {
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+}
+
+// ================= KEYFRAME KEYBOARD ANIMATIONS =================
+@keyframes float-console {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes float-vr {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px) rotate(1.5deg); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes float-badge {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+// Animation Utility assignments
+.animate-scale-up { animation: scaleUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.animate-slide-right { animation: slideRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-slide-left { animation: slideLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-fade-in { animation: fadeIn 0.6s ease forwards; }
+.animate-pulse { animation: pulse 2.5s infinite ease-in-out; }
+
+.cursor-pointer { cursor: pointer; }
+
+// ================= MOBILE NAVIGATION MENU DRAWER =================
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+
+  &.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.mobile-menu-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 320px;
+  z-index: 1001;
+  border-radius: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &.open {
+    transform: translateX(0);
+  }
+
+  .btn-close-drawer {
+    background: transparent;
+    border: none;
+    &:hover {
+      color: $neon-cyan !important;
+      transform: scale(1.15);
+    }
+  }
+
+  .mobile-nav-btn {
+    border-color: rgba(255, 255, 255, 0.05) !important;
+    background: rgba(255, 255, 255, 0.02) !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    
+    i {
+      transition: transform 0.3s ease;
+    }
+
+    &:hover {
+      border-color: rgba(0, 240, 255, 0.3) !important;
+      background: rgba(0, 240, 255, 0.05) !important;
+      color: $neon-cyan !important;
+      transform: translateX(4px);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+
+      i {
+        transform: scale(1.2);
+      }
+    }
+  }
+}
+
+// ================= RESPONSIVE ADJUSTMENTS =================
+@media (max-width: 991.98px) {
+  .hero-console-section {
+    .hero-title {
+      font-size: 2.5rem;
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-console-section {
+    .hero-title {
+      font-size: 2rem;
+    }
+    .floating-badge {
+      display: none !important; // Hide clutter badges on tiny devices
+    }
+  }
+  
+  .game-details-dialog {
+    max-height: 95vh;
+  }
+}

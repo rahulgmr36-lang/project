@@ -1,0 +1,855 @@
+<div class="ps-universe-root">
+  <!-- ================= HEADER / GLASS NAVBAR ================= -->
+  <header class="ps-header glass animate-fade-in">
+    <div class="container d-flex align-items-center justify-content-between py-3">
+      <!-- PlayStation Logo -->
+      <a href="#" class="ps-logo-brand d-flex align-items-center gap-2">
+        <i class="bi bi-playstation logo-icon"></i>
+        <span class="logo-text">PLAYSTATION</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="d-none d-lg-flex align-items-center gap-4 ps-nav-links">
+        <a (click)="scrollToSection('consoles')" class="nav-link-item cursor-pointer">Consoles</a>
+        <a (click)="scrollToSection('dualsense')" class="nav-link-item cursor-pointer">Controller Lab</a>
+        <a (click)="scrollToSection('games')" class="nav-link-item cursor-pointer">Store</a>
+        <a (click)="scrollToSection('vr2')" class="nav-link-item cursor-pointer">PS VR2</a>
+        <a (click)="scrollToSection('psplus')" class="nav-link-item cursor-pointer">PS Plus</a>
+      </nav>
+
+      <!-- Right Header Actions -->
+      <div class="d-flex align-items-center gap-3">
+        <!-- Live Cart Badge -->
+        <button class="btn btn-cart glass-btn" (click)="toggleCart()" aria-label="Open Cart">
+          <i class="bi bi-cart3 cart-icon"></i>
+          <span class="badge rounded-pill bg-neon-cyan text-dark cart-badge animate-pulse" *ngIf="cartCount() > 0">
+            {{ cartCount() }}
+          </span>
+        </button>
+
+        <!-- Mobile Menu Toggle Button (Visible only on mobile/tablet) -->
+        <button class="btn btn-menu glass-btn d-lg-none text-white" (click)="isMobileMenuOpen.set(true)" aria-label="Open Navigation Menu">
+          <i class="bi bi-list fs-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION (CONSOLE HUB) ================= -->
+  <section id="consoles" class="hero-console-section container-fluid py-5">
+    <div class="container py-lg-5">
+      <div class="row align-items-center min-vh-75 g-5">
+        <!-- Text & Customizer Controls -->
+        <div class="col-lg-6 order-2 order-lg-1 content-col animate-slide-right">
+          <span class="text-neon-cyan fw-bold text-uppercase tracking-wide label-badge mb-2 d-inline-block">The Next Generation of Play</span>
+          <h1 class="hero-title text-white mb-3">
+            {{ selectedConsoleData().name }}
+          </h1>
+          <p class="hero-description text-slate-300 mb-4 leading-relaxed">
+            {{ selectedConsoleData().description }}
+          </p>
+
+          <!-- Console Selector Tabs -->
+          <div class="console-picker mb-4 p-2 glass rounded-pill d-inline-flex gap-2">
+            <button 
+              *ngFor="let item of consoles"
+              (click)="selectConsole(item.id)"
+              [class.active]="activeConsole() === item.id"
+              class="btn rounded-pill console-tab-btn py-2 px-4 text-white">
+              {{ item.id === 'standard' ? 'PS5 Standard' : item.id === 'digital' ? 'PS5 Digital' : 'PS5 Pro' }}
+            </button>
+          </div>
+
+          <!-- Specs List -->
+          <div class="specs-grid row g-3 mb-4">
+            <div class="col-6">
+              <div class="spec-item p-3 glass rounded-md">
+                <small class="text-slate-400 d-block text-uppercase font-xs">Resolution & Speed</small>
+                <strong class="text-white">{{ selectedConsoleData().output }}</strong>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="spec-item p-3 glass rounded-md">
+                <small class="text-slate-400 d-block text-uppercase font-xs">Target Frame Rates</small>
+                <strong class="text-neon-cyan">{{ selectedConsoleData().fps }}</strong>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="spec-item p-3 glass rounded-md">
+                <small class="text-slate-400 d-block text-uppercase font-xs">SSD Storage Capacity</small>
+                <strong class="text-white">{{ selectedConsoleData().storage }}</strong>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="spec-item p-3 glass rounded-md">
+                <small class="text-slate-400 d-block text-uppercase font-xs">Graphics Power</small>
+                <strong class="text-white">{{ selectedConsoleData().gpu.split(',')[1] || '10.3 TFLOPS' }}</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="d-flex align-items-center gap-3">
+            <button 
+              (click)="addToCart(selectedConsoleData(), 'console')"
+              class="btn btn-glow-cyan py-3 px-5 fw-bold rounded-pill text-dark d-flex align-items-center gap-2">
+              <i class="bi bi-bag-plus-fill"></i>
+              Add to Cart - {{ selectedConsoleData().price | currency }}
+            </button>
+            <a href="#games" class="btn btn-outline-white py-3 px-4 rounded-pill d-none d-sm-inline-block">
+              Explore Games
+            </a>
+          </div>
+        </div>
+
+        <!-- Floating PS5 Console Visual -->
+        <div class="col-lg-6 order-1 order-lg-2 image-col text-center animate-slide-left position-relative">
+          <div class="glow-sphere"></div>
+          <!-- Dynamic Background Overlay changes based on console selection -->
+          <div 
+            class="console-visual-card"
+            [ngClass]="{
+              'gradient-standard': activeConsole() === 'standard',
+              'gradient-digital': activeConsole() === 'digital',
+              'gradient-pro': activeConsole() === 'pro'
+            }">
+            <img 
+              src="assets/images/ps5_console.png" 
+              alt="PlayStation 5 Console" 
+              class="img-fluid floating-console-img main-console-render" 
+              [ngClass]="{'scale-up-pro': activeConsole() === 'pro', 'scale-down-digital': activeConsole() === 'digital'}"
+            />
+            
+            <!-- Floating Spec Badges -->
+            <div class="floating-badge badge-top-left glass">
+              <span class="neon-dot"></span>
+              <span>Ultra High Speed SSD</span>
+            </div>
+            <div class="floating-badge badge-bottom-right glass">
+              <span class="neon-dot-cyan"></span>
+              <span>Tempest 3D Audio</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DUALSENSE CUSTOMIZATION LAB ================= -->
+  <section id="dualsense" class="dualsense-lab-section py-5 position-relative">
+    <div class="glow-sphere-magenta"></div>
+    <div class="container py-5">
+      <div class="row align-items-center g-5">
+        <!-- Interactive Controller Customization Viewer -->
+        <div class="col-lg-7 text-center order-2 order-lg-1 animate-scale-up">
+          <div class="controller-stage glass p-4 rounded-lg">
+            <h3 class="stage-subtitle text-slate-400 mb-4">Click swatches below to paint the wireless controller</h3>
+            
+            <!-- High Fidelity Inline SVG DualSense Controller Mockup -->
+            <!-- The shell of this SVG binds color properties dynamically -->
+            <svg viewBox="0 0 600 400" width="100%" height="auto" class="svg-dualsense" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="shadowGrip" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#000000" stop-opacity="0.6"/>
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="glow-indicator" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                </filter>
+              </defs>
+
+              <!-- Floor Shadows -->
+              <ellipse cx="300" cy="380" rx="200" ry="15" fill="url(#shadowGrip)" />
+
+              <!-- Left and Right Handles Shell (Dynamically Painted) -->
+              <path 
+                [attr.fill]="selectedControllerColorData().hex" 
+                class="controller-grip-shell"
+                d="M 120 180 C 100 240 105 320 150 360 C 170 375 190 350 200 320 C 210 290 220 270 250 270 L 350 270 C 380 270 390 290 400 320 C 410 350 430 375 450 360 C 495 320 500 240 480 180 C 470 150 440 140 420 145 C 380 155 350 170 300 170 C 250 170 220 155 180 145 C 160 140 130 150 120 180 Z"
+                style="transition: fill 0.8s cubic-bezier(0.4, 0, 0.2, 1);"
+              />
+
+              <!-- Top Face Center Plate (Typically Black/Sleek Panel) -->
+              <path 
+                fill="#16171a" 
+                d="M 195 155 C 185 180 190 220 210 260 C 220 280 235 295 255 295 L 345 295 C 365 295 380 280 390 260 C 410 220 415 180 405 155 C 390 150 380 152 350 162 C 320 172 280 172 250 162 C 220 152 210 150 195 155 Z"
+              />
+
+              <!-- Touchpad (Dynamically Painted top portion) -->
+              <path 
+                [attr.fill]="selectedControllerColorData().hex" 
+                class="controller-touchpad"
+                d="M 230 148 L 370 148 C 375 165 370 215 365 225 L 235 225 C 230 215 225 165 230 148 Z"
+                style="transition: fill 0.8s cubic-bezier(0.4, 0, 0.2, 1); stroke: #2a2c30; stroke-width: 2;"
+              />
+
+              <!-- Thumbsticks Bases -->
+              <circle cx="245" cy="275" r="32" fill="#1b1c1e" stroke="#2c2d30" stroke-width="2" />
+              <circle cx="355" cy="275" r="32" fill="#1b1c1e" stroke="#2c2d30" stroke-width="2" />
+
+              <!-- Thumbstick Grips -->
+              <circle cx="245" cy="275" r="24" fill="#2d2f33" stroke="#464a52" stroke-width="1.5" />
+              <circle cx="355" cy="275" r="24" fill="#2d2f33" stroke="#464a52" stroke-width="1.5" />
+
+              <!-- Left D-Pad Housing -->
+              <path fill="#232426" d="M 160 190 A 25 25 0 0 1 205 210 A 25 25 0 0 1 160 190 Z" />
+              <!-- D-Pad Buttons -->
+              <path fill="#e3e6e8" d="M 170 185 L 180 185 L 180 175 L 170 175 Z" />
+              <path fill="#e3e6e8" d="M 170 205 L 180 205 L 180 195 L 170 195 Z" />
+              <path fill="#e3e6e8" d="M 160 195 L 170 195 L 170 185 L 160 185 Z" />
+              <path fill="#e3e6e8" d="M 180 195 L 190 195 L 190 185 L 180 185 Z" />
+
+              <!-- Right Action Buttons Housing -->
+              <path fill="#232426" d="M 395 210 A 25 25 0 0 1 440 190 A 25 25 0 0 1 395 210 Z" />
+              <!-- Face Buttons Symbols -->
+              <!-- Triangle -->
+              <polygon points="418,175 423,183 413,183" fill="none" stroke="#e3e6e8" stroke-width="1.5" />
+              <!-- Circle -->
+              <circle cx="430" cy="195" r="4.5" fill="none" stroke="#e3e6e8" stroke-width="1.5" />
+              <!-- Cross -->
+              <line x1="414" y1="191" x2="422" y2="199" stroke="#e3e6e8" stroke-width="1.5" />
+              <line x1="422" y1="191" x2="414" y2="199" stroke="#e3e6e8" stroke-width="1.5" />
+              <!-- Square -->
+              <rect x="401" y="180" width="8" height="8" fill="none" stroke="#e3e6e8" stroke-width="1.5" />
+
+              <!-- Controller Neon Glowing LED strips flanking touchpad -->
+              <path 
+                [attr.stroke]="selectedControllerColorData().accent" 
+                d="M 226 150 C 220 180 220 215 231 228" 
+                fill="none" 
+                stroke-width="3" 
+                filter="url(#glow-indicator)"
+                style="opacity: 0.85; transition: stroke 0.5s;" 
+              />
+              <path 
+                [attr.stroke]="selectedControllerColorData().accent" 
+                d="M 374 150 C 380 180 380 215 369 228" 
+                fill="none" 
+                stroke-width="3" 
+                filter="url(#glow-indicator)"
+                style="opacity: 0.85; transition: stroke 0.5s;" 
+              />
+
+              <!-- Interactive Clicking Hotspots -->
+              <!-- Haptic Feedback Hotspot -->
+              <g (click)="activeHotspot.set('haptic')" class="controller-hotspot cursor-pointer">
+                <circle cx="160" cy="310" r="14" [attr.fill]="activeHotspot() === 'haptic' ? '#ffffff' : '#00f0ff'" [attr.opacity]="activeHotspot() === 'haptic' ? '0.7' : '0.4'" class="hotspot-pulse-anim" />
+                <circle cx="160" cy="310" r="7" [attr.fill]="activeHotspot() === 'haptic' ? '#ffffff' : '#00f0ff'" />
+              </g>
+
+              <!-- Adaptive Triggers Hotspot -->
+              <g (click)="activeHotspot.set('triggers')" class="controller-hotspot cursor-pointer">
+                <circle cx="140" cy="120" r="14" [attr.fill]="activeHotspot() === 'triggers' ? '#ffffff' : '#ff00bb'" [attr.opacity]="activeHotspot() === 'triggers' ? '0.7' : '0.4'" class="hotspot-pulse-anim" />
+                <circle cx="140" cy="120" r="7" [attr.fill]="activeHotspot() === 'triggers' ? '#ffffff' : '#ff00bb'" />
+              </g>
+
+              <!-- Built-in Mic Hotspot -->
+              <g (click)="activeHotspot.set('mic')" class="controller-hotspot cursor-pointer">
+                <circle cx="300" cy="315" r="14" [attr.fill]="activeHotspot() === 'mic' ? '#ffffff' : '#00ffcc'" [attr.opacity]="activeHotspot() === 'mic' ? '0.7' : '0.4'" class="hotspot-pulse-anim" />
+                <circle cx="300" cy="315" r="7" [attr.fill]="activeHotspot() === 'mic' ? '#ffffff' : '#00ffcc'" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Color Lab Content / Swatches -->
+        <div class="col-lg-5 order-1 order-lg-2 animate-slide-left text-white">
+          <span class="text-magenta fw-bold text-uppercase tracking-wide label-badge mb-2 d-inline-block">Sensory Customizer</span>
+          <h2 class="section-title text-white mb-3">
+            DualSense™ Lab
+          </h2>
+          <p class="section-text text-slate-300 mb-4 leading-relaxed">
+            Heighten your senses with the PS5 wireless controller. Featuring dynamic haptic feedback, responsive adaptive triggers, and an integrated microphone, all configured within an iconic, comfortable layout.
+          </p>
+
+          <!-- Hotspot Explanations Grid -->
+          <div class="features-mini-grid mb-4 g-3 row">
+            <div class="col-12">
+              <div 
+                (click)="activeHotspot.set('haptic')"
+                [class.active-hotspot-card]="activeHotspot() === 'haptic'"
+                class="hotspot-card p-3 glass rounded-md d-flex align-items-start gap-3 cursor-pointer">
+                <i class="bi bi-activity text-neon-cyan fs-4"></i>
+                <div>
+                  <h6 class="mb-1 text-white text-sm fw-bold">Haptic Feedback</h6>
+                  <p class="text-slate-300 font-xs mb-0">Feel physically responsive feedback to your in-game actions with dual actuators mimicking environments, recoil, and weather.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div 
+                (click)="activeHotspot.set('triggers')"
+                [class.active-hotspot-card]="activeHotspot() === 'triggers'"
+                class="hotspot-card p-3 glass rounded-md d-flex align-items-start gap-3 cursor-pointer">
+                <i class="bi bi-arrows-collapse text-magenta fs-4"></i>
+                <div>
+                  <h6 class="mb-1 text-white text-sm fw-bold">Adaptive Triggers</h6>
+                  <p class="text-slate-300 font-xs mb-0">Experience varying levels of force and tension as you pull tight bowstrings, slam on racing brakes, or fire heavy weaponry.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div 
+                (click)="activeHotspot.set('mic')"
+                [class.active-hotspot-card]="activeHotspot() === 'mic'"
+                class="hotspot-card p-3 glass rounded-md d-flex align-items-start gap-3 cursor-pointer">
+                <i class="bi bi-mic text-success fs-4"></i>
+                <div>
+                  <h6 class="mb-1 text-white text-sm fw-bold">Built-in Mic & Headset Jack</h6>
+                  <p class="text-slate-300 font-xs mb-0">Chat with friends online using the integrated microphone array, or plug a 3.5mm gaming headset directly into the controller base.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Color Swatch Container -->
+          <div class="swatches-container mb-4">
+            <h5 class="swatch-label-text text-slate-300 mb-3">Choose Your Colorways:</h5>
+            <div class="d-flex align-items-center gap-3">
+              <button 
+                *ngFor="let swatch of controllerColors"
+                (click)="selectControllerColor(swatch.id)"
+                [style.background-color]="swatch.hex"
+                [class.active]="controllerColor() === swatch.id"
+                class="swatch-btn rounded-circle"
+                [attr.title]="swatch.name"
+                [attr.aria-label]="swatch.name">
+                <span class="active-dot" [style.background-color]="swatch.accent"></span>
+              </button>
+            </div>
+            <p class="swatch-selected-title text-white mt-3">
+              Selected Theme: <span class="text-neon-cyan fw-semibold">{{ selectedControllerColorData().name }}</span>
+            </p>
+          </div>
+
+          <!-- CTA to purchase controller -->
+          <button 
+            (click)="addToCart(selectedControllerColorData(), 'controller')"
+            class="btn btn-glow-magenta py-3 px-5 rounded-pill text-white fw-bold d-flex align-items-center gap-2">
+            <i class="bi bi-controller"></i>
+            Buy Controller - $74.99
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GAMES STORE & FILTER HUB ================= -->
+  <section id="games" class="games-store-section py-5 container">
+    <div class="py-5">
+      <!-- Title & Filters Header -->
+      <div class="row align-items-end g-4 mb-5">
+        <div class="col-md-6 text-white animate-slide-right">
+          <span class="text-neon-cyan fw-bold text-uppercase tracking-wide label-badge mb-2 d-inline-block">The Game Vault</span>
+          <h2 class="section-title mb-1">PlayStation®5 Games</h2>
+          <p class="text-slate-400 mb-0">Explore award-winning blockbusters, exclusive hits, and indie titles optimized for PS5.</p>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column flex-sm-row justify-content-md-end align-items-sm-center gap-3 animate-slide-left">
+          <!-- Search input -->
+          <div class="search-box position-relative w-100 flex-grow-1">
+            <input 
+              type="text" 
+              class="form-control glass-input py-2.5 ps-4 pe-5 rounded-pill text-white" 
+              placeholder="Search games, creators..."
+              [ngModel]="searchQuery()"
+              (ngModelChange)="searchQuery.set($event)"
+            />
+            <i class="bi bi-search search-icon text-slate-400"></i>
+          </div>
+
+          <!-- Genre Filter Pills -->
+          <div class="filter-pills d-flex gap-2 overflow-x-auto py-1">
+            <button 
+              *ngFor="let cat of ['All', 'Action', 'RPG', 'Racing', 'Sci-Fi']"
+              (click)="setCategory(cat)"
+              [class.active]="selectedCategory() === cat"
+              class="btn rounded-pill filter-btn text-white px-3 py-1.5 font-sm glass">
+              {{ cat }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Games Grid -->
+      <div class="row g-4 justify-content-center">
+        <!-- Empty State -->
+        <div class="col-12 text-center py-5 animate-scale-up" *ngIf="filteredGames().length === 0">
+          <i class="bi bi-emoji-frown text-neon-cyan fs-1 mb-3 d-block"></i>
+          <h4 class="text-white">No Games Found</h4>
+          <p class="text-slate-400">Try adjusting your category filter or search query words.</p>
+        </div>
+
+        <!-- Game Cards -->
+        <div 
+          *ngFor="let game of filteredGames(); let idx = index" 
+          class="col-12 col-sm-6 col-lg-4 animate-scale-up"
+          [style.animation-delay]="(idx * 0.1) + 's'">
+          <div class="game-box-card glass h-100 d-flex flex-column overflow-hidden position-relative group">
+            
+            <!-- Game Poster / Cover Gradient Placeholder (Since assets are dynamic, a stylish abstract vector is created) -->
+            <div class="game-poster-box position-relative" [style.background]="game.colorGrad">
+              <!-- Grid overlay for visual premium texture -->
+              <div class="grid-overlay"></div>
+              
+              <!-- Hot Hover Play Button overlay -->
+              <div class="poster-hover-actions d-flex align-items-center justify-content-center gap-2">
+                <button (click)="openGameDetails(game)" class="btn btn-glow-white rounded-circle p-3 shadow-lg">
+                  <i class="bi bi-eye-fill fs-5 text-dark"></i>
+                </button>
+              </div>
+
+              <!-- Top Left Badges -->
+              <div class="poster-badge glass" *ngIf="game.badge">
+                {{ game.badge }}
+              </div>
+
+              <!-- Custom Premium Game Box Art overlay -->
+              <div class="game-symbol-mesh d-flex align-items-center justify-content-center text-white text-opacity-15 font-weight-bold">
+                <i class="bi bi-playstation text-white fs-1"></i>
+              </div>
+
+              <!-- Bottom Glass Content -->
+              <div class="game-platform-ribbon p-2 text-center text-white font-xs tracking-wide">
+                PLAYSTATION®5 ONLY
+              </div>
+            </div>
+
+            <!-- Game Details -->
+            <div class="game-body p-4 d-flex flex-column flex-grow-1 text-white">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="badge bg-slate-700 text-neon-cyan rounded-md py-1.5 px-2.5 font-xs">{{ game.category }}</span>
+                <span class="rating text-warning font-sm d-flex align-items-center gap-1">
+                  <i class="bi bi-star-fill"></i>
+                  {{ game.rating }}
+                </span>
+              </div>
+
+              <h4 class="game-title text-white mb-1 fw-bold">{{ game.title }}</h4>
+              <p class="game-developer text-slate-400 font-sm mb-3">{{ game.developer }}</p>
+              
+              <p class="game-summary text-slate-300 font-xs leading-relaxed mb-4 text-clamp-3">
+                {{ game.description }}
+              </p>
+
+              <!-- Footer pricing and CTA -->
+              <div class="mt-auto pt-3 border-top border-slate-700 d-flex align-items-center justify-content-between">
+                <div class="price-box">
+                  <small class="text-slate-400 d-block font-xs">Full Game</small>
+                  <span class="text-white fs-5 fw-bold">{{ game.price | currency }}</span>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <button (click)="openGameDetails(game)" class="btn btn-circle glass-btn" title="Quick View">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                  <button 
+                    (click)="addToCart(game, 'game')"
+                    class="btn btn-glow-cyan py-2.5 px-4 font-sm fw-semibold rounded-pill text-dark d-flex align-items-center gap-1.5">
+                    <i class="bi bi-cart-plus"></i>
+                    Add
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= PLAYSTATION VR2 EXPERIENCE SECTION ================= -->
+  <section id="vr2" class="vr2-section py-5 container-fluid position-relative">
+    <div class="glow-sphere-cyan-bottom"></div>
+    <div class="container py-lg-5">
+      <div class="row align-items-center g-5">
+        <!-- Interactive content describing tech specs -->
+        <div class="col-lg-6 order-2 order-lg-1 content-col text-white animate-slide-right">
+          <span class="text-neon-cyan fw-bold text-uppercase tracking-wide label-badge mb-2 d-inline-block">The Reality Breakthrough</span>
+          <h2 class="section-title text-white mb-3">
+            PlayStation®VR2
+          </h2>
+          <p class="section-text text-slate-300 mb-4 leading-relaxed">
+            Escape into worlds that feel, look and sound truly real. Take a massive generational leap in virtual reality gaming and discover new sensory experiences with stunning 4K HDR visuals, groundbreaking controllers, and genre-defining games.
+          </p>
+
+          <!-- Specifications bullets -->
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6">
+              <div class="vr-spec-card p-3 glass rounded-md">
+                <h6 class="text-neon-cyan mb-1 font-sm fw-bold">4K HDR DISPLAY</h6>
+                <p class="text-slate-400 font-xs mb-0">Dual OLED screens deliver an astonishing 2000 x 2040 resolution per eye.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="vr-spec-card p-3 glass rounded-md">
+                <h6 class="text-neon-cyan mb-1 font-sm fw-bold">EYE TRACKING</h6>
+                <p class="text-slate-400 font-xs mb-0">Smart sensors track gaze lines, maximizing visual rendering detail where you look.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="vr-spec-card p-3 glass rounded-md">
+                <h6 class="text-neon-cyan mb-1 font-sm fw-bold">HEADSET FEEDBACK</h6>
+                <p class="text-slate-400 font-xs mb-0">Subtle built-in motor vibrations heighten sensory immersion.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="vr-spec-card p-3 glass rounded-md">
+                <h6 class="text-neon-cyan mb-1 font-sm fw-bold">TEMPEST 3D AUDIOTECH</h6>
+                <p class="text-slate-400 font-xs mb-0">Audio dynamically adapts to your positioning and head movements.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Purchase CTA -->
+          <button 
+            (click)="addToCart({id: 'vr2-headset', name: 'PlayStation®VR2 Headset Pack', price: 549.99}, 'console')"
+            class="btn btn-glow-cyan py-3 px-5 rounded-pill text-dark fw-bold d-flex align-items-center gap-2">
+            <i class="bi bi-vr"></i>
+            Order PS VR2 - $549.99
+          </button>
+        </div>
+
+        <!-- Premium Headset Graphic -->
+        <div class="col-lg-6 order-1 order-lg-2 image-col text-center animate-slide-left position-relative">
+          <div class="vr-visual-card glass p-4 rounded-lg">
+            <img 
+              src="assets/images/vr2_headset.png" 
+              alt="PlayStation VR2 Headset" 
+              class="img-fluid floating-vr-img main-vr-render" 
+            />
+            <!-- Tech badges -->
+            <div class="floating-badge badge-top-right glass">
+              <span class="neon-dot-cyan"></span>
+              <span>110° FOV</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PLAYSTATION PLUS INTERACTIVE EXPLORER ================= -->
+  <section id="psplus" class="ps-plus-section py-5 position-relative text-white" style="background-image: url('assets/images/psplus_banner.png'); background-size: cover; background-position: center;">
+    <div class="dark-overlay"></div>
+    <div class="container py-5 position-relative z-index-2 animate-scale-up">
+      <!-- Title & Price Toggle Header -->
+      <div class="text-center mb-5">
+        <i class="bi bi-playstation fs-1 text-neon-cyan mb-3 d-inline-block"></i>
+        <h2 class="section-title text-white">Join PlayStation® Plus</h2>
+        <p class="text-slate-300 max-w-xl mx-auto mb-4 leading-relaxed">
+          Enhance your PlayStation experience with online multiplayer, monthly games, exclusive discounts, and much more.
+        </p>
+
+        <!-- Dynamic Billing Switcher -->
+        <div class="billing-switcher d-inline-flex align-items-center gap-3 p-1.5 glass rounded-pill mb-2">
+          <button 
+            (click)="billingCycle.set('monthly')"
+            [class.active]="billingCycle() === 'monthly'"
+            class="btn rounded-pill switch-tab-btn px-4 py-1.5 text-white">
+            Monthly
+          </button>
+          <button 
+            (click)="billingCycle.set('yearly')"
+            [class.active]="billingCycle() === 'yearly'"
+            class="btn rounded-pill switch-tab-btn px-4 py-1.5 text-white">
+            Yearly <span class="badge bg-neon-cyan text-dark font-xs ms-1">Save ~20%</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Subscription Tier Cards -->
+      <div class="row g-4 justify-content-center align-items-stretch">
+        <div 
+          *ngFor="let tier of psPlusTiers" 
+          class="col-12 col-md-6 col-lg-4 d-flex">
+          <div 
+            class="ps-plus-card glass d-flex flex-column h-100 w-100 p-4 rounded-lg overflow-hidden position-relative border border-slate-700"
+            [class.featured-tier-card]="tier.id === activePlusTier()"
+            (click)="selectPlusTier(tier.id)">
+            
+            <!-- Tier Header -->
+            <div class="tier-header mb-4">
+              <span class="text-neon-cyan font-sm fw-bold text-uppercase d-block tracking-widest mb-1">
+                {{ tier.id === 'deluxe' ? '★ DELUXE PREFERRED' : 'PLAYSTATION PLUS' }}
+              </span>
+              <h3 class="tier-title text-white mb-2">{{ tier.name.replace('PlayStation Plus ', '') }}</h3>
+              
+              <!-- Pricing block recalculates dynamically -->
+              <div class="price-container d-flex align-items-baseline gap-1 mt-3">
+                <span class="fs-1 fw-extrabold text-white">{{ getPlusPrice(tier) | currency }}</span>
+                <span class="text-slate-400 font-sm">{{ getPlusPeriodText() }}</span>
+              </div>
+            </div>
+
+            <!-- Features checklist -->
+            <div class="tier-body flex-grow-1 border-top border-slate-700 border-opacity-50 pt-4 mb-4">
+              <h6 class="text-slate-300 font-xs fw-bold text-uppercase tracking-wider mb-3">Core Tier Inclusions:</h6>
+              <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                <li 
+                  *ngFor="let feat of tier.features"
+                  class="font-xs text-slate-300 d-flex align-items-start gap-2">
+                  <i class="bi bi-patch-check-fill text-neon-cyan flex-shrink-0"></i>
+                  <span>{{ feat }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- CTA Add to Cart -->
+            <div class="tier-footer mt-auto pt-3 border-top border-slate-700 border-opacity-50 text-center">
+              <button 
+                (click)="addPlusToCart(tier); $event.stopPropagation();"
+                class="btn py-3 px-4 w-100 fw-bold rounded-pill"
+                [ngClass]="tier.id === activePlusTier() ? 'btn-glow-cyan text-dark' : 'btn-outline-white text-white'">
+                Select {{ tier.name.replace('PlayStation Plus ', '') }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SLIDING SHOPPING CART DRAWER ================= -->
+  <div class="cart-drawer-overlay" [class.open]="isCartOpen()" (click)="toggleCart()"></div>
+  <aside class="cart-drawer glass" [class.open]="isCartOpen()">
+    
+    <!-- Header -->
+    <div class="cart-header p-4 border-bottom border-slate-700 d-flex align-items-center justify-content-between text-white">
+      <h3 class="fs-4 mb-0 d-flex align-items-center gap-2">
+        <i class="bi bi-cart3 text-neon-cyan"></i>
+        Shopping Cart
+      </h3>
+      <button (click)="toggleCart()" class="btn-close-drawer glass-btn text-white fs-4" aria-label="Close Cart">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <!-- Body contents -->
+    <div class="cart-body p-4 flex-grow-1 overflow-y-auto">
+      
+      <!-- Checkout Success state -->
+      <div class="checkout-success text-center py-5 text-white animate-scale-up" *ngIf="isOrderPlaced()">
+        <i class="bi bi-check-circle-fill text-success d-block display-3 mb-4 animate-bounce"></i>
+        <h4 class="fw-bold mb-2">Order Confirmed!</h4>
+        <p class="text-slate-300 font-sm max-w-xs mx-auto">
+          Thank you for your simulated order! Preparing your PlayStation package for hyper-speed shipment.
+        </p>
+      </div>
+
+      <!-- Empty state -->
+      <div class="cart-empty text-center py-5 text-white" *ngIf="cart().length === 0 && !isOrderPlaced()">
+        <i class="bi bi-cart-x text-slate-500 display-4 mb-3 d-block"></i>
+        <h5 class="fw-bold mb-1">Your cart is empty</h5>
+        <p class="text-slate-400 font-xs max-w-xs mx-auto mb-4">Add consoles, wireless controllers, or games to get started.</p>
+        <button (click)="toggleCart()" class="btn btn-outline-white rounded-pill px-4 py-2 font-sm">
+          Keep Exploring
+        </button>
+      </div>
+
+      <!-- Items List -->
+      <div class="cart-items-list d-flex flex-column gap-3" *ngIf="cart().length > 0 && !isOrderPlaced()">
+        <div 
+          *ngFor="let item of cart(); let idx = index" 
+          class="cart-item-card glass p-3 rounded-md d-flex align-items-center gap-3 text-white border border-slate-700 animate-slide-up">
+          
+          <!-- Abstract Type Icon Indicator -->
+          <div class="cart-item-icon-box bg-slate-700 rounded-md p-2 flex-shrink-0 text-center">
+            <i 
+              [ngClass]="{
+                'bi-playstation text-neon-cyan': item.type === 'console',
+                'bi-controller text-magenta': item.type === 'controller',
+                'bi-disc text-neon-cyan': item.type === 'game'
+              }"
+              class="bi fs-4">
+            </i>
+          </div>
+
+          <!-- Description text -->
+          <div class="flex-grow-1 min-w-0">
+            <h6 class="mb-0 text-white font-sm fw-bold text-truncate">{{ item.name }}</h6>
+            <small class="text-slate-400 font-xs d-block text-truncate mb-1" *ngIf="item.details">
+              {{ item.details }}
+            </small>
+            <span class="text-neon-cyan font-xs fw-semibold">{{ item.price | currency }}</span>
+          </div>
+
+          <!-- Quantity adjustments -->
+          <div class="quantity-controls d-flex flex-column align-items-center gap-1 flex-shrink-0">
+            <div class="d-flex align-items-center gap-2 bg-slate-800 rounded-pill px-2.5 py-1">
+              <button (click)="updateQuantity(idx, -1)" class="btn btn-qty font-xs text-white p-0" aria-label="Decrease quantity">-</button>
+              <span class="font-xs fw-bold px-1 text-white">{{ item.quantity }}</span>
+              <button (click)="updateQuantity(idx, 1)" class="btn btn-qty font-xs text-white p-0" aria-label="Increase quantity">+</button>
+            </div>
+            <!-- Remove link -->
+            <button (click)="removeFromCart(idx)" class="btn btn-link text-danger font-xxs text-decoration-none p-0 mt-1">
+              Remove
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer checkout computations -->
+    <div class="cart-footer p-4 border-top border-slate-700 glass text-white" *ngIf="cart().length > 0 && !isOrderPlaced()">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="text-slate-400 font-sm">Cart Subtotal:</span>
+        <span class="text-white fs-4 fw-extrabold">{{ cartTotal() | currency }}</span>
+      </div>
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <span class="text-slate-400 font-xs">Estimated Taxes & Shipping:</span>
+        <span class="text-success font-xs fw-semibold">FREE DELIVERY</span>
+      </div>
+
+      <button 
+        (click)="checkout()"
+        class="btn btn-glow-cyan w-100 py-3 rounded-pill text-dark fw-bold d-flex align-items-center justify-content-center gap-2">
+        <i class="bi bi-wallet2"></i>
+        Proceed to Secure Checkout
+      </button>
+      
+      <button (click)="clearCart()" class="btn btn-link text-slate-400 font-xs w-100 text-center text-decoration-none mt-2">
+        Clear All Items
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- ================= IMMERSIVE GAME QUICK VIEW DIALOG ================= -->
+  <div class="modal-backdrop-custom" *ngIf="activeGameDetails()" (click)="closeGameDetails()"></div>
+  <dialog 
+    [open]="activeGameDetails() !== null" 
+    class="game-details-dialog glass text-white p-0 overflow-hidden rounded-lg animate-scale-up"
+    *ngIf="activeGameDetails() as game">
+    
+    <!-- Top banner background -->
+    <div class="modal-header-hero position-relative p-4 d-flex align-items-end" [style.background]="game.colorGrad">
+      <div class="grid-overlay"></div>
+      <button (click)="closeGameDetails()" class="btn btn-circle glass-btn position-absolute top-4 right-4 text-white" aria-label="Close details">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      
+      <div class="header-text-block position-relative z-index-2">
+        <span class="badge bg-dark text-neon-cyan font-xs mb-2 py-1.5 px-3 rounded-pill">{{ game.category }}</span>
+        <h2 class="display-6 fw-bold mb-0 text-white">{{ game.title }}</h2>
+        <p class="mb-0 text-slate-200 font-sm">Developed by {{ game.developer }}</p>
+      </div>
+    </div>
+
+    <!-- Modal specs and description -->
+    <div class="p-4 p-md-5">
+      <div class="row g-4">
+        <!-- Main details -->
+        <div class="col-md-7">
+          <h5 class="fw-bold text-neon-cyan mb-2 text-uppercase tracking-wider">Overview</h5>
+          <p class="text-slate-300 font-sm leading-relaxed mb-4">{{ game.description }}</p>
+
+          <h5 class="fw-bold text-neon-cyan mb-3 text-uppercase tracking-wider">Key Game Features</h5>
+          <ul class="list-unstyled d-flex flex-column gap-2.5 mb-0">
+            <li 
+              *ngFor="let bullet of game.details" 
+              class="font-sm text-slate-300 d-flex align-items-start gap-2">
+              <i class="bi bi-check2-circle text-neon-cyan flex-shrink-0 mt-0.5"></i>
+              <span>{{ bullet }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Sidebar pricing/spec details -->
+        <div class="col-md-5">
+          <div class="game-meta-sidebar p-4 glass rounded-md border border-slate-700">
+            <div class="mb-3">
+              <small class="text-slate-400 font-xs d-block text-uppercase">Release Date</small>
+              <strong class="text-white font-sm">{{ game.releaseDate }}</strong>
+            </div>
+            <div class="mb-3">
+              <small class="text-slate-400 font-xs d-block text-uppercase">Exclusive Rating</small>
+              <strong class="text-warning font-sm d-flex align-items-center gap-1.5">
+                <i class="bi bi-star-fill"></i>
+                {{ game.rating }} / 5.0 Rating
+              </strong>
+            </div>
+            <div class="mb-4">
+              <small class="text-slate-400 font-xs d-block text-uppercase">Optimized For</small>
+              <span class="badge bg-slate-800 text-white font-xxs mt-1 px-2.5 py-1">PS5 DualSense Haptics</span>
+              <span class="badge bg-slate-800 text-white font-xxs mt-1 px-2.5 py-1 ms-1">Ultra-Fast SSD Loading</span>
+            </div>
+
+            <!-- Price and Cart Button -->
+            <div class="border-top border-slate-700 pt-3 text-center">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="text-slate-400 font-sm">Full Game Download</span>
+                <span class="text-white fs-4 fw-extrabold">{{ game.price | currency }}</span>
+              </div>
+              <button 
+                (click)="addToCart(game, 'game'); closeGameDetails();"
+                class="btn btn-glow-cyan w-100 py-3 rounded-pill text-dark fw-bold d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-cart-plus-fill"></i>
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="ps-footer py-5 glass border-top border-slate-800 mt-5">
+    <div class="container text-center text-white">
+      <div class="d-flex align-items-center justify-content-center gap-2 mb-3">
+        <i class="bi bi-playstation text-neon-cyan fs-2"></i>
+        <span class="logo-text fs-4 fw-bold letter-spacing-lg">PLAYSTATION</span>
+      </div>
+      <p class="text-slate-400 max-w-md mx-auto font-xs mb-4 leading-relaxed">
+        © 2026 Sony Interactive Entertainment Europe Limited. All content, games titles, trade names and/or trade dress, trademarks, artwork and associated imagery are trademarks and/or copyright material of their respective owners.
+      </p>
+      <div class="d-flex justify-content-center gap-4 social-links">
+        <a href="#" aria-label="Facebook" class="text-slate-400 hover-neon-cyan"><i class="bi bi-facebook fs-5"></i></a>
+        <a href="#" aria-label="Twitter" class="text-slate-400 hover-neon-cyan"><i class="bi bi-twitter-x fs-5"></i></a>
+        <a href="#" aria-label="Instagram" class="text-slate-400 hover-neon-cyan"><i class="bi bi-instagram fs-5"></i></a>
+        <a href="#" aria-label="YouTube" class="text-slate-400 hover-neon-cyan"><i class="bi bi-youtube fs-5"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= RESPONSIVE MOBILE NAVIGATION DRAWER ================= -->
+  <div class="mobile-menu-overlay" [class.open]="isMobileMenuOpen()" (click)="isMobileMenuOpen.set(false)"></div>
+  <aside class="mobile-menu-drawer glass" [class.open]="isMobileMenuOpen()">
+    <div class="drawer-header p-4 border-bottom border-slate-700 d-flex align-items-center justify-content-between text-white">
+      <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-playstation text-neon-cyan fs-3"></i>
+        <span class="logo-text fw-bold text-sm tracking-widest text-white">NAVIGATION</span>
+      </div>
+      <button (click)="isMobileMenuOpen.set(false)" class="btn-close-drawer glass-btn text-white fs-4" aria-label="Close Menu">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    <div class="drawer-body p-4 d-flex flex-column gap-3">
+      <button (click)="scrollToSection('consoles'); isMobileMenuOpen.set(false);" class="btn mobile-nav-btn text-start text-white p-3 rounded-md border-0 glass">
+        <i class="bi bi-display me-2 text-neon-cyan"></i> Consoles
+      </button>
+      <button (click)="scrollToSection('dualsense'); isMobileMenuOpen.set(false);" class="btn mobile-nav-btn text-start text-white p-3 rounded-md border-0 glass">
+        <i class="bi bi-controller me-2 text-magenta"></i> Controller Lab
+      </button>
+      <button (click)="scrollToSection('games'); isMobileMenuOpen.set(false);" class="btn mobile-nav-btn text-start text-white p-3 rounded-md border-0 glass">
+        <i class="bi bi-disc me-2 text-neon-cyan"></i> Store & Games
+      </button>
+      <button (click)="scrollToSection('vr2'); isMobileMenuOpen.set(false);" class="btn mobile-nav-btn text-start text-white p-3 rounded-md border-0 glass">
+        <i class="bi bi-vr me-2 text-neon-cyan"></i> PS VR2
+      </button>
+      <button (click)="scrollToSection('psplus'); isMobileMenuOpen.set(false);" class="btn mobile-nav-btn text-start text-white p-3 rounded-md border-0 glass">
+        <i class="bi bi-patch-plus me-2 text-neon-cyan"></i> PS Plus
+      </button>
+    </div>
+    <div class="drawer-footer p-4 border-top border-slate-700 text-center">
+      <small class="text-slate-400 font-xxs">PLAYSTATION SHOWCASE APP</small>
+    </div>
+  </aside>
+
+</div>
